@@ -6,42 +6,60 @@
 
 <p align="center">
   <b>한국형 제로트러스트 오픈 플랫폼</b> · Korean Zero Trust Open Platform<br>
-  누가, 어떤 기기로, 어떤 자료에 접근하는지 매번 확인하고 판단하는 제로트러스트 참조 구현을 공개 소스로 만듭니다.
-</p>
-
-<p align="center">
-  <a href="https://www.kztop.kr">홈페이지</a> ·
-  <a href="https://demo.kztop.kr">데모</a> ·
-  <a href="mailto:sga-zt-platform@sgacorp.kr">문의</a>
+  요청마다 누가, 어떤 기기로, 어떤 자원에 접근하는지 확인하고 판단하는 제로트러스트 참조 구현과 표준 명세를 공개 소스로 만듭니다.
 </p>
 
 ---
 
-## 한옥을 짓듯이
+## K-ZTOP은
+
+K-ZTOP은 NIST SP 800-207 제로트러스트 아키텍처를 따르는 오픈 플랫폼입니다.
+정책 결정 지점(PDP), 정책 집행 지점(PEP), 정책 관리를 표준 API로 연결하고, 판단과 집행 기록을 공통 이벤트 형식으로 남깁니다.
+1차년도(2026) 공개판은 정책 결정 지점과 정책 도구, PEP가 판단을 묻는 SDK, 그리고 판단 API·정책 관리 API·이벤트 스키마 초안(0.9)을 담습니다.
+
+## 공개 저장소
+
+| 저장소 | 내용 | 라이선스 |
+|---|---|---|
+| [platform](https://github.com/k-ztop/platform) | 참조 구현: PDP(OPA 내장, AuthZEN 1.0), 정책 도구, PEP SDK(Go·Java·TypeScript), 호출 예제, 기본 정책 모델, 시험 도구 | Apache-2.0 |
+| [spec](https://github.com/k-ztop/spec) | 표준 명세: 판단 API(F1), 정책 관리 API, 이벤트·감사 스키마, 데이터 모델, 오류 코드, 예시 | Apache-2.0 |
+
+## 1차년도 공개 문서
+
+| 문서 | 내용 |
+|---|---|
+| [참조 아키텍처](https://github.com/k-ztop/spec/blob/main/docs/architecture.md) | 구성요소의 역할과 경계, 판단 흐름, 신뢰 경계, 공개 범위 |
+| [공통 API 개요](https://github.com/k-ztop/spec/blob/main/docs/api-overview.md) | 판단 API(AuthZEN 1.0)와 정책 관리 API의 호출·요청·응답·오류 규칙 |
+| [공통 데이터 모델](https://github.com/k-ztop/spec/blob/main/docs/data-model.md) | 접근 요청·결정·의무, 정책·정책 세트·정책 모델, 코드 목록 |
+| [이벤트·감사 스키마](https://github.com/k-ztop/spec/blob/main/docs/event-schema.md) | CloudEvents 봉투, 이벤트 유형, 감사 공통 필드 |
+
+## 빠르게 해 보기
+
+```bash
+git clone https://github.com/k-ztop/platform.git
+cd platform
+make run-pdp     # PDP를 127.0.0.1:8181 에 띄움 (Go 1.27 이상)
+curl -s http://127.0.0.1:8181/access/v1/evaluation \
+  -H 'Content-Type: application/json' -d @samples/quickstart/evaluation.request.json
+```
+
+## 릴리스 이름
 
 K-ZTOP은 한옥을 짓는 순서처럼 해마다 한 단계씩 올라갑니다.
 
-| 연차 | 버전 | 이름 | 뜻 |
-|---|---|---|---|
-| 1차 (2026) | 0.9 Developer Preview | 주춧돌 **Juchudol** | 기둥을 받치는 받침돌. 참조 구현과 표준 API 초안 |
-| 2차 (2027) | 1.0 | 기둥 **Gidung** | 뼈대가 서는 단계. 실증과 첫 안정판 |
-| 3차 (2028) | 2.0 | 대들보 **Daedeulbo** | 무게를 받치는 핵심 구조. 고도화와 대규모 운영 |
-| 4차 (2029) | 3.0 LTS | 용마루 **Yongmaru** | 지붕 꼭대기, 집의 완성. 통합 실증과 장기 지원 |
-
-## 저장소
-
-| 저장소 | 내용 |
-|---|---|
-| `platform` | 플랫폼 본체: 판단(PDP)·집행(PEP)·정보(PIP)·관리 서버와 콘솔, 설치 스크립트 |
-| `spec` | 표준 명세: 판단 API·데이터 모델·이벤트 스키마·변경 제안(RFC) |
-| `workspace` | 참여기관 공동 작업 공간: Issues·Discussions·문서 |
-
-> 지금은 공개 전 개발 단계라 저장소가 비공개입니다. 2026년 11월 말 0.9 "Juchudol" 공개와 함께 `platform`·`spec`을 공개합니다. 라이선스는 Apache 2.0입니다.
+| 연차 | 버전 | 이름 |
+|---|---|---|
+| 1차 (2026) | 0.9 Developer Preview | 주춧돌 Juchudol |
+| 2차 (2027) | 1.0 | 기둥 Gidung |
+| 3차 (2028) | 2.0 | 대들보 Daedeulbo |
+| 4차 (2029) | 3.0 LTS | 용마루 Yongmaru |
 
 ## 참여하기
 
-- **참여기관**: 조직 멤버로 초대받아 비공개 저장소의 Issues·PR·Discussions에서 함께 작업합니다. 초대를 받으려면 GitHub 계정 이름과 소속을 아래 메일로 보내 주세요. 조직은 2단계 인증을 켠 계정만 받습니다.
-- **외부 기관·개발자**: 공개 전에는 메일 [sga-zt-platform@sgacorp.kr](mailto:sga-zt-platform@sgacorp.kr)로 문의해 주세요. 공개 후에는 각 저장소의 Issues와 Discussions로 모입니다.
-- **보안 취약점**: 공개 이슈에 올리지 말고 같은 메일로 비공개로 알려 주세요.
+- **오류·제안**: 각 저장소의 Issues에 올려 주세요. 코드 기여는 Pull request로 받으며, 모든 커밋에 DCO 서명(`git commit -s`)이 필요합니다.
+- **보안 취약점**: 공개 이슈에 올리지 말고 저장소의 비공개 취약점 신고(Security → Report a vulnerability)를 이용해 주세요.
+- **문의**: [sga-zt-platform@sgacorp.kr](mailto:sga-zt-platform@sgacorp.kr)
 
-기여 방법은 홈페이지의 [기여 안내](https://www.kztop.kr/community/contribute/)에 정리되어 있습니다.
+## 라이선스
+
+소스와 명세는 Apache License 2.0으로 배포합니다.
